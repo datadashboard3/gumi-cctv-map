@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
-<title>구미시 방범 CCTV 분포</title>
+<title>구미시 CCTV 분포</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
@@ -17,19 +17,19 @@
   --bg:#f3f5f7; --panel:#ffffff; --fg:#17202a; --muted:#5d6b78; --line:#dde3e9; --chip:#eef2f6;
   --accent:#1d4f91; --accent-fg:#ffffff;
   --land:#e9edf1; --land-stroke:#9aa7b4; --land-label:#4a5866; --map-bg:#d8dee5;
-  --c-over:#d0342c; --c-now:#ef8a1f; --c-next:#e3b505; --c-ok:#2e9a5b; --c-unk:#98a2ad;
+  --c-over:#d0342c; --c-now:#ef8a1f; --c-next:#e3b505; --c-ok:#2e9a5b; --c-unk:#98a2ad; --c-pre:#8c5a5a;
   --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#12171d; --panel:#171e26; --fg:#e7edf3; --muted:#9aa8b6; --line:#2a3440; --chip:#202a35;
   --accent:#6ea2e6; --accent-fg:#0d1319;
   --land:#1f2832; --land-stroke:#4b5a6a; --land-label:#a9b6c3; --map-bg:#0f141a;
-  --c-over:#ef5a4f; --c-now:#f39a3a; --c-next:#e9c43a; --c-ok:#4cbb79; --c-unk:#7d8894; color-scheme:dark}}
+  --c-over:#ef5a4f; --c-now:#f39a3a; --c-next:#e9c43a; --c-ok:#4cbb79; --c-unk:#7d8894; --c-pre:#b07c7c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12171d; --panel:#171e26; --fg:#e7edf3; --muted:#9aa8b6; --line:#2a3440; --chip:#202a35;
   --accent:#6ea2e6; --accent-fg:#0d1319;
   --land:#1f2832; --land-stroke:#4b5a6a; --land-label:#a9b6c3; --map-bg:#0f141a;
-  --c-over:#ef5a4f; --c-now:#f39a3a; --c-next:#e9c43a; --c-ok:#4cbb79; --c-unk:#7d8894; color-scheme:dark}
+  --c-over:#ef5a4f; --c-now:#f39a3a; --c-next:#e9c43a; --c-ok:#4cbb79; --c-unk:#7d8894; --c-pre:#b07c7c; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:13px}
 .app{display:grid;grid-template-columns:340px 1fr;height:100%}
@@ -109,7 +109,7 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
 <div class="app">
   <aside class="side">
     <div>
-      <h1>구미시 생활방범 CCTV 분포</h1>
+      <h1>구미시 CCTV 분포</h1>
       <div class="sub" id="sub">공공데이터포털 「구미시 생활 방범 CCTV」 API · 조회일 2026-11-26</div>
     </div>
 
@@ -148,13 +148,11 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
     <div style="display:flex;flex-direction:column;gap:8px">
       <p class="sec-t" style="margin:0">필터</p>
       <select id="selEmd" aria-label="읍면동 선택"><option value="">읍면동 전체</option></select>
-      <input type="search" id="q" placeholder="관리번호·주소·상세위치 검색 (예: 14-1-01, 송정동)" aria-label="검색">
-      <div class="cats">
-        <label class="cat" for="src_api" style="grid-template-columns:18px 12px 1fr auto"><input type="checkbox" id="src_api" checked><span class="dot" style="background:var(--muted);border:1.5px solid var(--panel)"></span><span>~2020 설치 · 생활방범 API (주소 단위)</span><span class="n" id="srcApiN"></span></label>
-        <label class="cat" for="src_grid" style="grid-template-columns:18px 12px 1fr auto"><input type="checkbox" id="src_grid" checked><span class="dot" style="background:var(--muted);border:1.5px solid var(--fg)"></span><span>2021~2024 신규 설치 · 격자 데이터 (100m 단위)</span><span class="n" id="srcGridN"></span></label>
-      </div>
+      <input type="search" id="q" placeholder="주소·관리번호 검색 (예: 송정동, 14-1-01)" aria-label="검색">
+      <p class="sec-t" style="margin:4px 0 0">설치목적</p>
+      <div class="cats" id="purs"></div>
+      <p class="sec-t" style="margin:4px 0 0">내구연한 구분</p>
       <div class="cats" id="cats"></div>
-      <label class="cat" for="chkApprox" style="grid-template-columns:18px 1fr"><input type="checkbox" id="chkApprox" checked><span>근사 위치 지점 포함 (<span id="nApprox"></span>곳)</span></label>
       <button type="button" class="btn" id="btnReset">필터 초기화</button>
     </div>
 
@@ -174,13 +172,12 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
     </div>
 
     <ul class="notes" id="notes">
-      <li>설치연도 = 관리번호 앞 두 자리(예: 14-1-01-1 → 2014년). 한 지점의 카메라는 모두 같은 연도로 봅니다.</li>
-      <li>내구연한 도달 = 기준연도 − 설치연도 ≥ 내구연한. 묶음 색은 묶음 안 카메라 중 도달 비율입니다.</li>
-      <li>생활방범 API는 2020년 설치분까지만 있어서, 2021~2024년 신규 설치는 구미시 「영상감시장치(CCTV) 기반 AI 친화 100m 격자 데이터」(2026-09-23 수정)의 연도별 신규 설치 대수로 채웠습니다. 이 데이터는 개별 주소 없이 100m 격자 중심에 표시되며, 테두리가 진한 점입니다.</li>
-      <li>2025년 이후 설치분은 공개 데이터가 없어 빠져 있습니다(예산서상 매년 약 14억 원 규모의 CCTV 설치 예산 편성).</li>
-      <li>좌표는 신주소(없으면 구주소)를 ArcGIS 지오코더로 변환했습니다. 정확 <span id="nExact"></span>곳, 동·도로 단위 근사 <span id="nApx2"></span>곳, 주소상 읍면동과 좌표 행정동이 다른 곳 <span id="nBnd"></span>곳. 주소가 비어 있는 1건은 제외했습니다.</li>
-      <li>배경 경계: 행정동 경계 2026-10-01 기준 (<a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a>, 통계청 기반).</li>
-      <li>출처: <a href="https://www.data.go.kr/data/15097094/openapi.do" target="_blank" rel="noopener">경상북도 구미시_생활 방범 cctv</a> (전체 939건), <a href="https://www.data.go.kr/data/15165614/fileData.do" target="_blank" rel="noopener">경상북도 구미시_영상감시장치(CCTV) 기반 AI 친화 100m 격자 데이터</a> (공공데이터포털).</li>
+      <li>위치·대수: 전국CCTV표준데이터 구미시분(구미시청 2025-03-20 기준, 교통단속 2026-05-18 기준) 2,133곳 · 4,244대. 좌표는 표준데이터 원본 값입니다.</li>
+      <li>표준데이터는 설치연월이 비어 있어 연도를 추정했습니다. ① 생활방범 API와 주소 일치·좌표 40m 이내면 API 관리번호 앞 두 자리(예: 14-1-01 → 2014년), ② 아니면 같은 100m 격자의 2021~2024년 신규 설치 연도(격자에 한 연도만 있을 때).</li>
+      <li>"2020년 이전(연도 미상)" = 격자 데이터상 2020년에 이미 CCTV가 있던 격자지만 정확한 연도를 알 수 없는 곳. "연도 미상"에는 교통단속·차량방범 등 근거 자료가 없는 곳이 포함됩니다.</li>
+      <li>내구연한 도달 = 기준연도 − 설치연도 ≥ 내구연한. 묶음 색은 묶음 안 카메라 중 도달 비율입니다(2020년 이전·연도 미상 제외).</li>
+      <li>배경 경계: 행정동 경계 2026-10-01 기준 (<a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a>).</li>
+      <li>출처: <a href="https://www.data.go.kr/data/15013094/standard.do" target="_blank" rel="noopener">전국CCTV표준데이터</a>, <a href="https://www.data.go.kr/data/15097094/openapi.do" target="_blank" rel="noopener">구미시_생활 방범 cctv</a>, <a href="https://www.data.go.kr/data/15165614/fileData.do" target="_blank" rel="noopener">구미시_CCTV 기반 100m 격자 데이터</a> (공공데이터포털, 2026-11-26 조회).</li>
     </ul>
   </aside>
   <div id="map" aria-label="구미시 CCTV 지도"></div>
@@ -194,14 +191,14 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
 const $=s=>document.querySelector(s);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt=n=>n.toLocaleString('ko-KR');
-const S={base:2026,life:7,mode:'cluster',color:'life',emd:'',q:'',cats:new Set(['over','now','next','ok','unk']),src:new Set(['api','grid']),approx:true,sort:{k:'pct',d:-1}};
+const S={base:2026,life:7,mode:'cluster',color:'life',emd:'',q:'',cats:new Set(['over','now','next','ok','pre','unk']),pur:null,approx:true,sort:{k:'pct',d:-1}};
 const npts=A=>A.reduce((s,p)=>s+(p.pts||1),0);
 let P=[],EMD=null,map,layer=null,emdLayer,legend;
 
-const CAT_ORDER=['over','now','next','ok','unk'];
-function cat(p){ if(!p.yr) return 'unk'; const a=S.base-p.yr; if(a>S.life) return 'over'; if(a===S.life) return 'now'; if(a===S.life-1) return 'next'; return 'ok'; }
+const CAT_ORDER=['over','now','next','ok','pre','unk'];
+function cat(p){ if(!p.yr) return p.pre?'pre':'unk'; const a=S.base-p.yr; if(a>S.life) return 'over'; if(a===S.life) return 'now'; if(a===S.life-1) return 'next'; return 'ok'; }
 function catLabel(c){ const B=S.base,L=S.life;
-  return {over:`${L+1}년 이상 경과 (${B-L-1}년 이전 설치)`, now:`${L}년 도달 (${B-L}년 설치)`, next:`${B+1}년 도래 예정 (${B-L+1}년 설치)`, ok:`내구연한 이내 (${B-L+2}년 이후 설치)`, unk:'연도 미상'}[c]; }
+  return {over:`${L+1}년 이상 경과 (${B-L-1}년 이전 설치)`, now:`${L}년 도달 (${B-L}년 설치)`, next:`${B+1}년 도래 예정 (${B-L+1}년 설치)`, ok:`내구연한 이내 (${B-L+2}년 이후 설치)`, pre:'2020년 이전 설치 (연도 미상)', unk:'연도 미상'}[c]; }
 function catColor(c){ return css('--c-'+c); }
 const reached=c=>c==='over'||c==='now';
 // year ramp 2006→2020
@@ -214,28 +211,21 @@ function shareColor(r){ return r>=.8?css('--c-over'):r>=.5?css('--c-now'):r>=.2?
 
 function filtered(ignoreCats){
   const q=S.q.trim().toLowerCase();
-  return P.filter(p=>S.src.has(p.src)&&(!S.emd||p.g===S.emd)&&(S.approx||p.acc!=='근사')&&(ignoreCats||S.cats.has(cat(p)))&&
-    (!q||[p.no,p.old,p.new,p.loc,p.g,p.emd].some(v=>v&&String(v).toLowerCase().includes(q))));
+  return P.filter(p=>S.pur.has(p.pur)&&(!S.emd||p.g===S.emd)&&(ignoreCats||S.cats.has(cat(p)))&&
+    (!q||[p.no,p.old,p.new,p.api,p.g,p.pur].some(v=>v&&String(v).toLowerCase().includes(q))));
 }
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function popup(p){ const c=cat(p),age=p.yr?S.base-p.yr:null;
-  if(p.src==='grid') return `<div class="pop"><span class="pill" style="background:${catColor(c)}">${esc(catLabel(c))}</span>
-  <h3>${p.yr}년 신규 설치 · 100m 격자</h3><dl>
-  <dt>격자</dt><dd>${esc(p.no)}</dd>
-  <dt>신규 지점</dt><dd>${p.pts}곳</dd>
-  <dt>신규 카메라</dt><dd>${p.cam}대</dd>
-  <dt>경과</dt><dd>${age}년</dd>
-  <dt>읍면동</dt><dd>${esc(p.g)}</dd>
-  <dt>위치</dt><dd>격자 중심점 (개별 주소 미공개)</dd></dl></div>`;
   return `<div class="pop"><span class="pill" style="background:${catColor(c)}">${esc(catLabel(c))}</span>
-  <h3>${esc(p.loc||p.new||p.old||'위치 정보 없음')}</h3><dl>
-  <dt>관리번호</dt><dd>${esc(p.no)}</dd>
-  <dt>설치연도</dt><dd>${p.yr?p.yr+'년 (경과 '+age+'년)':'미상'}</dd>
-  <dt>카메라</dt><dd>${p.cam}대</dd>
-  <dt>신주소</dt><dd>${esc(p.new||'–')}</dd>
-  <dt>구주소</dt><dd>${esc(p.old||'–')}</dd>
-  <dt>읍면동</dt><dd>${esc(p.g)}</dd>
-  <dt>위치</dt><dd>${p.acc==='정확'?'건물 단위':p.acc==='근사'?'근사(동·도로 단위)':'건물 단위 · 행정동 경계 확인 필요'}</dd></dl></div>`; }
+  <h3>${esc(p.new||p.old||'주소 없음')}</h3><dl>
+  <dt>설치목적</dt><dd>${esc(p.pur)} · ${p.cam}대</dd>
+  <dt>추정 연도</dt><dd>${p.yr?p.yr+'년 (경과 '+age+'년)':'미상'}</dd>
+  <dt>근거</dt><dd>${esc(p.basis)}</dd>
+  ${p.api?`<dt>API 관리번호</dt><dd>${esc(p.api)}</dd>`:''}
+  <dt>지번</dt><dd>${esc(p.old||'–')}</dd>
+  <dt>행정동</dt><dd>${esc(p.g)}</dd>
+  <dt>관리기관</dt><dd>${esc(p.org)} (기준 ${esc(p.d)})</dd>
+  <dt>관리번호</dt><dd>${esc(p.no)}</dd></dl></div>`; }
 
 function drawLayer(){
   if(layer){ map.removeLayer(layer); layer=null; }
@@ -243,7 +233,7 @@ function drawLayer(){
   if(S.mode==='heat'){
     layer=L.heatLayer(F.map(p=>[p.lat,p.lng,p.cam]),{radius:22,blur:18,maxZoom:15,max:6}).addTo(map);
   } else {
-    const ms=F.map(p=>{ const m=L.circleMarker([p.lat,p.lng],{radius:Math.min(4+p.cam*1.3,13),color:p.src==='grid'?css('--fg'):css('--panel'),weight:p.src==='grid'?1.6:1,fillColor:pColor(p),fillOpacity:p.acc==='근사'?.55:.9,dashArray:p.acc==='근사'?'2 2':null});
+    const ms=F.map(p=>{ const m=L.circleMarker([p.lat,p.lng],{radius:Math.min(4+p.cam*1.3,13),color:css('--panel'),weight:1,fillColor:pColor(p),fillOpacity:p.ys==='api'?.92:.75});
       m.options.cam=p.cam; m.options.reached=reached(cat(p)); m.bindPopup(()=>popup(p)); return m; });
     if(S.mode==='cluster'){
       layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,spiderfyOnMaxZoom:true,disableClusteringAtZoom:16,
@@ -291,7 +281,7 @@ function drawHist(){
 }
 function drawTable(){
   const q=S.q.trim().toLowerCase();
-  const base=P.filter(p=>S.src.has(p.src)&&(S.approx||p.acc!=='근사')&&S.cats.has(cat(p))&&(!q||[p.no,p.old,p.new,p.loc,p.g,p.emd].some(v=>v&&String(v).toLowerCase().includes(q))));
+  const base=P.filter(p=>S.pur.has(p.pur)&&S.cats.has(cat(p))&&(!q||[p.no,p.old,p.new,p.api,p.g,p.pur].some(v=>v&&String(v).toLowerCase().includes(q))));
   const by={}; base.forEach(p=>{ const o=by[p.g]||(by[p.g]={g:p.g,pts:0,cam:0,r:0}); o.pts+=(p.pts||1); o.cam+=p.cam; if(reached(cat(p))) o.r+=p.cam; });
   const rows=Object.values(by).map(o=>({...o,pct:o.cam?o.r/o.cam:0}));
   const {k,d}=S.sort; rows.sort((a,b)=>k==='g'?d*a.g.localeCompare(b.g,'ko'):d*(a[k]-b[k]));
@@ -314,11 +304,12 @@ function refresh(fit){
 }
 function setSeg(id,key){ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ S[key]=b.dataset.v; $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); refresh(); }); }
 
-Promise.all([fetch('points.json').then(r=>r.json()),fetch('gumi_emd.json').then(r=>r.json()),fetch('grid_new.json').then(r=>r.json())]).then(([pts,emd,grid])=>{
-  P=pts.map(p=>({...p,src:'api',pts:1})).concat(grid); EMD=emd;
-  const apiN=pts.length, apiC=pts.reduce((s,p)=>s+p.cam,0), gC=grid.reduce((s,p)=>s+p.cam,0), gN=npts(grid);
-  $('#srcApiN').textContent=`${fmt(apiN)}곳 · ${fmt(apiC)}대`; $('#srcGridN').textContent=`${fmt(gN)}곳 · ${fmt(gC)}대`;
-  ['api','grid'].forEach(k=>{ const el=$('#src_'+k); el.onchange=()=>{ el.checked?S.src.add(k):S.src.delete(k); refresh(); }; });
+Promise.all([fetch('std_points.json').then(r=>r.json()),fetch('gumi_emd.json').then(r=>r.json())]).then(([pts,emd])=>{
+  P=pts; EMD=emd;
+  const PURS=[...new Set(P.map(p=>p.pur))].sort((a,b)=>P.filter(p=>p.pur===b).length-P.filter(p=>p.pur===a).length);
+  S.pur=new Set(PURS);
+  $('#purs').innerHTML=PURS.map((u,i)=>{ const A=P.filter(p=>p.pur===u); return `<label class="cat" for="pur_${i}" style="grid-template-columns:18px 1fr auto auto"><input type="checkbox" id="pur_${i}" data-u="${esc(u)}" checked><span>${esc(u)}</span><span class="n">${fmt(A.length)}</span><span class="n2">${fmt(A.reduce((s,p)=>s+p.cam,0))}</span></label>`; }).join('');
+  $('#purs').querySelectorAll('input').forEach(el=>el.onchange=()=>{ el.checked?S.pur.add(el.dataset.u):S.pur.delete(el.dataset.u); refresh(); });
   map=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:true,minZoom:9,maxZoom:18});
   map.attributionControl.setPrefix(false);
   setTiles();
@@ -337,14 +328,10 @@ Promise.all([fetch('points.json').then(r=>r.json()),fetch('gumi_emd.json').then(
   $('#selLife').onchange=e=>{S.life=+e.target.value;refresh();};
   $('#selEmd').onchange=e=>{S.emd=e.target.value;refresh(true);};
   let t; $('#q').oninput=e=>{ clearTimeout(t); t=setTimeout(()=>{S.q=e.target.value;refresh();},200); };
-  $('#chkApprox').onchange=e=>{S.approx=e.target.checked;refresh();};
-  $('#btnReset').onclick=()=>{ Object.assign(S,{emd:'',q:'',approx:true,cats:new Set(CAT_ORDER)}); $('#selEmd').value=''; $('#q').value=''; $('#chkApprox').checked=true; refresh(true); };
+  $('#btnReset').onclick=()=>{ Object.assign(S,{emd:'',q:'',cats:new Set(CAT_ORDER),pur:new Set(PURS)}); $('#selEmd').value=''; $('#q').value=''; $('#purs').querySelectorAll('input').forEach(i=>i.checked=true); refresh(true); };
   $('#tbl thead').querySelectorAll('th').forEach(th=>th.onclick=()=>{ const k=th.dataset.k; S.sort={k,d:S.sort.k===k?-S.sort.d:(k==='g'?1:-1)}; drawTable(); });
   setSeg('#segMode','mode'); setSeg('#segColor','color');
-  $('#btnReset').addEventListener('click',()=>{ S.src=new Set(['api','grid']); $('#src_api').checked=true; $('#src_grid').checked=true; refresh(true); });
-  const nA=P.filter(p=>p.acc==='근사').length; $('#nApprox').textContent=nA; $('#nApx2').textContent=nA;
-  $('#nExact').textContent=P.filter(p=>p.acc==='정확').length; $('#nBnd').textContent=P.filter(p=>p.acc==='경계').length;
-  $('#sub').textContent=`2020년까지 생활방범 CCTV(API) + 2021~2024년 신규 설치(격자 데이터) · 조회일 2026-11-26 · 합계 ${fmt(npts(P))}개 지점, 카메라 ${fmt(P.reduce((s,p)=>s+p.cam,0))}대`;
+  $('#sub').textContent=`전국CCTV표준데이터 구미시분 + 설치연도 추정(생활방범 API·100m 격자) · 조회일 2026-11-26 · ${fmt(P.length)}개 지점, 카메라 ${fmt(P.reduce((s,p)=>s+p.cam,0))}대`;
   refresh();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTiles();refresh();});
   new MutationObserver(()=>{setTiles();refresh();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
