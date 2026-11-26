@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
+<title>구미시 방범 CCTV 분포</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:none;width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:none;background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:none}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.leaflet-cluster-anim .leaflet-marker-icon,.leaflet-cluster-anim .leaflet-marker-shadow{-webkit-transition:-webkit-transform .3s ease-out,opacity .3s ease-in;-moz-transition:-moz-transform .3s ease-out,opacity .3s ease-in;-o-transition:-o-transform .3s ease-out,opacity .3s ease-in;transition:transform .3s ease-out,opacity .3s ease-in}.leaflet-cluster-spider-leg{-webkit-transition:-webkit-stroke-dashoffset .3s ease-out,-webkit-stroke-opacity .3s ease-in;-moz-transition:-moz-stroke-dashoffset .3s ease-out,-moz-stroke-opacity .3s ease-in;-o-transition:-o-stroke-dashoffset .3s ease-out,-o-stroke-opacity .3s ease-in;transition:stroke-dashoffset .3s ease-out,stroke-opacity .3s ease-in}
+</style>
+<style>
+/* Layout: fixed left control rail + full-bleed vector map; stacks map-over-panel on phones */
+:root{
+  --bg:#f3f5f7; --panel:#ffffff; --fg:#17202a; --muted:#5d6b78; --line:#dde3e9; --chip:#eef2f6;
+  --accent:#1d4f91; --accent-fg:#ffffff;
+  --land:#e9edf1; --land-stroke:#9aa7b4; --land-label:#4a5866; --map-bg:#d8dee5;
+  --c-over:#d0342c; --c-now:#ef8a1f; --c-next:#e3b505; --c-ok:#2e9a5b; --c-unk:#98a2ad;
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --panel:#171e26; --fg:#e7edf3; --muted:#9aa8b6; --line:#2a3440; --chip:#202a35;
+  --accent:#6ea2e6; --accent-fg:#0d1319;
+  --land:#1f2832; --land-stroke:#4b5a6a; --land-label:#a9b6c3; --map-bg:#0f141a;
+  --c-over:#ef5a4f; --c-now:#f39a3a; --c-next:#e9c43a; --c-ok:#4cbb79; --c-unk:#7d8894; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#171e26; --fg:#e7edf3; --muted:#9aa8b6; --line:#2a3440; --chip:#202a35;
+  --accent:#6ea2e6; --accent-fg:#0d1319;
+  --land:#1f2832; --land-stroke:#4b5a6a; --land-label:#a9b6c3; --map-bg:#0f141a;
+  --c-over:#ef5a4f; --c-now:#f39a3a; --c-next:#e9c43a; --c-ok:#4cbb79; --c-unk:#7d8894; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:13px}
+.app{display:grid;grid-template-columns:340px 1fr;height:100%}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding-block:16px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:12px;line-height:1.5;margin-top:4px}
+.sec-t{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{background:var(--chip);border-radius:8px;padding:10px 10px 8px;min-width:0}
+.tile b{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile span{font-size:11px;color:var(--muted)}
+.tile.warn b{color:var(--c-over)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:12px;padding:7px 4px;border:0;background:var(--panel);color:var(--fg);cursor:pointer;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);font-weight:600}
+.seg button:focus-visible,select:focus-visible,input:focus-visible,.tbl tr:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}
+select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);width:100%;box-sizing:border-box}
+.cats{display:flex;flex-direction:column;gap:4px}
+.cat{display:grid;grid-template-columns:18px 12px 1fr auto auto;align-items:center;gap:6px;font-size:12px;cursor:pointer}
+.cat .dot{width:11px;height:11px;border-radius:50%}
+.cat .n{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;min-width:34px}
+.cat .n2{font-variant-numeric:tabular-nums;text-align:right;min-width:44px}
+.cats .hd{display:grid;grid-template-columns:18px 12px 1fr auto auto;gap:6px;font-size:10px;color:var(--muted)}
+.cats .hd span:nth-child(4),.cats .hd span:nth-child(5){text-align:right;min-width:34px}
+.cats .hd span:nth-child(5){min-width:44px}
+.btn{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);cursor:pointer;justify-self:start}
+.hist svg{width:100%;height:auto;display:block}
+.hist text{fill:var(--muted);font-size:9px;font-family:var(--font)}
+.tblwrap{max-height:330px;overflow:auto;border-top:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{position:sticky;top:0;background:var(--panel);font-weight:600;color:var(--muted);font-size:11px;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl tr.r{cursor:pointer}
+.tbl tr.r:hover td,.tbl tr.sel td{background:var(--chip)}
+.bar{display:inline-block;height:5px;border-radius:3px;background:var(--c-over);vertical-align:middle;margin-left:5px}
+.notes{font-size:11px;color:var(--muted);line-height:1.55;margin:0;padding-left:14px}
+.notes a{color:var(--accent)}
+#map{height:100%;background:var(--map-bg)}
+.leaflet-container{background:var(--map-bg);font-family:var(--font)}
+.leaflet-tile-pane{filter:grayscale(1) brightness(1.18) contrast(.72)}
+.tiles-on .emd-label{display:none}
+.tiles-dark .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.85) contrast(.9)}
+.leaflet-control-attribution{background:var(--panel)!important;color:var(--muted)}
+.leaflet-control-attribution a{color:var(--accent)}
+.emd-label{background:transparent;border:0;box-shadow:none;color:var(--land-label);font-size:11px;font-weight:600;padding:0;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
+.emd-label::before{display:none}
+.clu{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;border:2px solid rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.3);font-variant-numeric:tabular-nums}
+.legend{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.7;box-shadow:0 2px 8px rgba(0,0,0,.12);margin-right:calc(10px + env(safe-area-inset-right,0px)) !important;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px)) !important}
+.legend b{display:block;font-size:11px;margin-bottom:2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend .ramp{height:8px;border-radius:4px;margin:4px 0 2px;width:150px}
+.legend .rl{display:flex;justify-content:space-between;width:150px;color:var(--muted)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg)}
+.pop{font-size:12px;line-height:1.55;min-width:210px}
+.pop h3{margin:0 0 4px;font-size:13px}
+.pop .pill{display:inline-block;padding:1px 7px;border-radius:10px;color:#fff;font-size:11px;font-weight:600;margin-bottom:4px}
+.pop dl{display:grid;grid-template-columns:62px 1fr;gap:1px 8px;margin:0}
+.pop dt{color:var(--muted)}
+.pop dd{margin:0}
+.leaflet-bar a{background:var(--panel);color:var(--fg);border-color:var(--line)}
+.leaflet-control-zoom{margin-left:calc(10px + env(safe-area-inset-left,0px)) !important}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:58vh auto;height:auto}
+  #map{height:58vh;order:-1}
+  .side{border-right:0;border-top:1px solid var(--line);padding-right:max(16px,env(safe-area-inset-right,0px));overflow:visible}
+  .legend{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div>
+      <h1>구미시 생활방범 CCTV 분포</h1>
+      <div class="sub" id="sub">공공데이터포털 「구미시 생활 방범 CCTV」 API · 조회일 2026-11-26</div>
+    </div>
+
+    <div>
+      <p class="sec-t">현재 필터 기준</p>
+      <div class="tiles">
+        <div class="tile"><b id="tPts">–</b><span>지점</span></div>
+        <div class="tile"><b id="tCam">–</b><span>카메라</span></div>
+        <div class="tile warn"><b id="tOver">–</b><span id="tOverL">내구연한 도달 카메라</span></div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <label class="f" for="selBase">판정 기준연도
+        <select id="selBase"></select></label>
+      <label class="f" for="selLife">내구연한
+        <select id="selLife"></select></label>
+    </div>
+
+    <div>
+      <p class="sec-t">표시 방식</p>
+      <div class="seg" id="segMode" role="group" aria-label="표시 방식">
+        <button type="button" data-v="cluster" aria-pressed="true">묶음</button>
+        <button type="button" data-v="points" aria-pressed="false">개별 점</button>
+        <button type="button" data-v="heat" aria-pressed="false">밀집도</button>
+      </div>
+    </div>
+    <div>
+      <p class="sec-t">색 구분</p>
+      <div class="seg" id="segColor" role="group" aria-label="색 구분">
+        <button type="button" data-v="life" aria-pressed="true">내구연한</button>
+        <button type="button" data-v="year" aria-pressed="false">설치연도</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="sec-t" style="margin:0">필터</p>
+      <select id="selEmd" aria-label="읍면동 선택"><option value="">읍면동 전체</option></select>
+      <input type="search" id="q" placeholder="관리번호·주소·상세위치 검색 (예: 14-1-01, 송정동)" aria-label="검색">
+      <div class="cats" id="cats"></div>
+      <label class="cat" for="chkApprox" style="grid-template-columns:18px 1fr"><input type="checkbox" id="chkApprox" checked><span>근사 위치 지점 포함 (<span id="nApprox"></span>곳)</span></label>
+      <button type="button" class="btn" id="btnReset">필터 초기화</button>
+    </div>
+
+    <div class="hist">
+      <p class="sec-t">설치연도별 카메라 수</p>
+      <div id="hist"></div>
+    </div>
+
+    <div>
+      <p class="sec-t">읍면동별 (클릭하면 이동)</p>
+      <div class="tblwrap">
+        <table class="tbl" id="tbl">
+          <thead><tr><th data-k="g">읍면동</th><th data-k="pts">지점</th><th data-k="cam">카메라</th><th data-k="pct">도달 비율</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <ul class="notes" id="notes">
+      <li>설치연도 = 관리번호 앞 두 자리(예: 14-1-01-1 → 2014년). 한 지점의 카메라는 모두 같은 연도로 봅니다.</li>
+      <li>내구연한 도달 = 기준연도 − 설치연도 ≥ 내구연한. 묶음 색은 묶음 안 카메라 중 도달 비율입니다.</li>
+      <li>이 데이터의 가장 최근 설치연도는 2020년입니다. 2021년 이후 설치분은 API에 반영되어 있지 않습니다.</li>
+      <li>좌표는 신주소(없으면 구주소)를 ArcGIS 지오코더로 변환했습니다. 정확 <span id="nExact"></span>곳, 동·도로 단위 근사 <span id="nApx2"></span>곳, 주소상 읍면동과 좌표 행정동이 다른 곳 <span id="nBnd"></span>곳. 주소가 비어 있는 1건은 제외했습니다.</li>
+      <li>배경 경계: 행정동 경계 2026-10-01 기준 (<a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a>, 통계청 기반).</li>
+      <li>출처: <a href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a> 경상북도 구미시_생활방범CCTV (getLvlhCrmprvCctv), 전체 939건.</li>
+    </ul>
+  </aside>
+  <div id="map" aria-label="구미시 CCTV 지도"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt=n=>n.toLocaleString('ko-KR');
+const S={base:2026,life:7,mode:'cluster',color:'life',emd:'',q:'',cats:new Set(['over','now','next','ok','unk']),approx:true,sort:{k:'pct',d:-1}};
+let P=[],EMD=null,map,layer=null,emdLayer,legend;
+
+const CAT_ORDER=['over','now','next','ok','unk'];
+function cat(p){ if(!p.yr) return 'unk'; const a=S.base-p.yr; if(a>S.life) return 'over'; if(a===S.life) return 'now'; if(a===S.life-1) return 'next'; return 'ok'; }
+function catLabel(c){ const B=S.base,L=S.life;
+  return {over:`${L+1}년 이상 경과 (${B-L-1}년 이전 설치)`, now:`${L}년 도달 (${B-L}년 설치)`, next:`${B+1}년 도래 예정 (${B-L+1}년 설치)`, ok:`내구연한 이내 (${B-L+2}년 이후 설치)`, unk:'연도 미상'}[c]; }
+function catColor(c){ return css('--c-'+c); }
+const reached=c=>c==='over'||c==='now';
+// year ramp 2006→2020
+const Y0=2006,Y1=2020;
+function yearColor(y){ if(!y) return css('--c-unk'); const t=Math.min(1,Math.max(0,(y-Y0)/(Y1-Y0)));
+  const a=[94,60,153],b=[38,139,210],c=[115,200,120]; const m=(u,v,k)=>Math.round(u+(v-u)*k);
+  const [x,y2,k]=t<.5?[a,b,t*2]:[b,c,(t-.5)*2]; return `rgb(${m(x[0],y2[0],k)},${m(x[1],y2[1],k)},${m(x[2],y2[2],k)})`; }
+function pColor(p){ return S.color==='life'?catColor(cat(p)):yearColor(p.yr); }
+function shareColor(r){ return r>=.8?css('--c-over'):r>=.5?css('--c-now'):r>=.2?css('--c-next'):css('--c-ok'); }
+
+function filtered(ignoreCats){
+  const q=S.q.trim().toLowerCase();
+  return P.filter(p=>(!S.emd||p.g===S.emd)&&(S.approx||p.acc!=='근사')&&(ignoreCats||S.cats.has(cat(p)))&&
+    (!q||[p.no,p.old,p.new,p.loc,p.g,p.emd].some(v=>v&&String(v).toLowerCase().includes(q))));
+}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function popup(p){ const c=cat(p),age=p.yr?S.base-p.yr:null;
+  return `<div class="pop"><span class="pill" style="background:${catColor(c)}">${esc(catLabel(c))}</span>
+  <h3>${esc(p.loc||p.new||p.old||'위치 정보 없음')}</h3><dl>
+  <dt>관리번호</dt><dd>${esc(p.no)}</dd>
+  <dt>설치연도</dt><dd>${p.yr?p.yr+'년 (경과 '+age+'년)':'미상'}</dd>
+  <dt>카메라</dt><dd>${p.cam}대</dd>
+  <dt>신주소</dt><dd>${esc(p.new||'–')}</dd>
+  <dt>구주소</dt><dd>${esc(p.old||'–')}</dd>
+  <dt>읍면동</dt><dd>${esc(p.g)}</dd>
+  <dt>위치</dt><dd>${p.acc==='정확'?'건물 단위':p.acc==='근사'?'근사(동·도로 단위)':'건물 단위 · 행정동 경계 확인 필요'}</dd></dl></div>`; }
+
+function drawLayer(){
+  if(layer){ map.removeLayer(layer); layer=null; }
+  const F=filtered(false);
+  if(S.mode==='heat'){
+    layer=L.heatLayer(F.map(p=>[p.lat,p.lng,p.cam]),{radius:22,blur:18,maxZoom:15,max:6}).addTo(map);
+  } else {
+    const ms=F.map(p=>{ const m=L.circleMarker([p.lat,p.lng],{radius:Math.min(4+p.cam*1.3,13),color:css('--panel'),weight:1,fillColor:pColor(p),fillOpacity:p.acc==='근사'?.55:.9,dashArray:p.acc==='근사'?'2 2':null});
+      m.options.cam=p.cam; m.options.reached=reached(cat(p)); m.bindPopup(()=>popup(p)); return m; });
+    if(S.mode==='cluster'){
+      layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,spiderfyOnMaxZoom:true,disableClusteringAtZoom:16,
+        iconCreateFunction:cl=>{ const ch=cl.getAllChildMarkers(); let cam=0,r=0; ch.forEach(m=>{cam+=m.options.cam; if(m.options.reached) r+=m.options.cam;});
+          const share=cam?r/cam:0, sz=Math.round(26+Math.min(30,Math.sqrt(cam)*2.2));
+          const bg=S.color==='life'?shareColor(share):css('--accent');
+          return L.divIcon({html:`<div class="clu" style="width:${sz}px;height:${sz}px;background:${bg}" title="카메라 ${cam}대 · 도달 ${Math.round(share*100)}%">${cam}</div>`,className:'',iconSize:[sz,sz]}); }});
+      layer.addLayers(ms); map.addLayer(layer);
+    } else { layer=L.featureGroup(ms).addTo(map); }
+  }
+}
+function drawLegend(){
+  const el=legend.getContainer();
+  if(S.mode==='heat'){ el.innerHTML='<b>밀집도</b>카메라 수 가중 열지도'; return; }
+  if(S.color==='life'){
+    el.innerHTML=`<b>내구연한 ${S.life}년 · ${S.base}년 기준</b>`+CAT_ORDER.map(c=>`<div><i style="background:${catColor(c)}"></i>${esc(catLabel(c))}</div>`).join('')+
+      (S.mode==='cluster'?`<div style="color:var(--muted);margin-top:4px">묶음 색 = 도달(경과+도달) 카메라 비율<br>숫자 = 카메라 수</div>`:'');
+  } else {
+    el.innerHTML=`<b>설치연도</b><div class="ramp" style="background:linear-gradient(90deg,${[2006,2010,2013,2017,2020].map(yearColor).join(',')})"></div><div class="rl"><span>2006</span><span>2013</span><span>2020</span></div><div><i style="background:${css('--c-unk')}"></i>연도 미상</div>`;
+  }
+}
+function drawStats(){
+  const F=filtered(false); const cam=F.reduce((s,p)=>s+p.cam,0), r=F.reduce((s,p)=>s+(reached(cat(p))?p.cam:0),0);
+  $('#tPts').textContent=fmt(F.length); $('#tCam').textContent=fmt(cam);
+  $('#tOver').textContent=cam?`${fmt(r)} (${Math.round(r/cam*100)}%)`:'0';
+  $('#tOverL').textContent=`${S.life}년 이상 경과 카메라`;
+  // category counts (ignoring the category filter itself)
+  const G=filtered(true); const cnt={},cc={}; CAT_ORDER.forEach(c=>{cnt[c]=0;cc[c]=0;});
+  G.forEach(p=>{const c=cat(p);cnt[c]++;cc[c]+=p.cam;});
+  $('#cats').innerHTML='<div class="hd"><span></span><span></span><span></span><span>지점</span><span>카메라</span></div>'+CAT_ORDER.map(c=>`<label class="cat" for="c_${c}"><input type="checkbox" id="c_${c}" data-c="${c}" ${S.cats.has(c)?'checked':''}><span class="dot" style="background:${catColor(c)}"></span><span>${esc(catLabel(c))}</span><span class="n">${fmt(cnt[c])}</span><span class="n2">${fmt(cc[c])}</span></label>`).join('');
+  $('#cats').querySelectorAll('input').forEach(i=>i.onchange=()=>{ i.checked?S.cats.add(i.dataset.c):S.cats.delete(i.dataset.c); refresh(); });
+}
+function drawHist(){
+  const G=filtered(true); const by={}; G.forEach(p=>{ if(!p.yr) return; by[p.yr]=(by[p.yr]||0)+p.cam; });
+  const yrs=[]; for(let y=Y0;y<=Y1;y++) yrs.push(y);
+  const mx=Math.max(1,...yrs.map(y=>by[y]||0)); const W=300,H=110,pb=16,pt=12,bw=W/yrs.length;
+  const sc=v=>(H-pb-pt)*v/mx;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="설치연도별 카메라 수">`;
+  yrs.forEach((y,i)=>{ const v=by[y]||0,h=sc(v),x=i*bw+1.5; const c=S.color==='life'?catColor(cat({yr:y})):yearColor(y);
+    s+=`<rect x="${x}" y="${H-pb-h}" width="${bw-3}" height="${h}" rx="2" fill="${c}"><title>${y}년: 카메라 ${v}대</title></rect>`;
+    if(v) s+=`<text x="${x+(bw-3)/2}" y="${H-pb-h-3}" text-anchor="middle">${v}</text>`;
+    if(y%2===0) s+=`<text x="${x+(bw-3)/2}" y="${H-4}" text-anchor="middle">${String(y).slice(2)}</text>`; });
+  s+=`<line x1="0" x2="${W}" y1="${H-pb+.5}" y2="${H-pb+.5}" stroke="${css('--line')}"/></svg>`;
+  $('#hist').innerHTML=s;
+}
+function drawTable(){
+  const q=S.q.trim().toLowerCase();
+  const base=P.filter(p=>(S.approx||p.acc!=='근사')&&S.cats.has(cat(p))&&(!q||[p.no,p.old,p.new,p.loc,p.g,p.emd].some(v=>v&&String(v).toLowerCase().includes(q))));
+  const by={}; base.forEach(p=>{ const o=by[p.g]||(by[p.g]={g:p.g,pts:0,cam:0,r:0}); o.pts++; o.cam+=p.cam; if(reached(cat(p))) o.r+=p.cam; });
+  const rows=Object.values(by).map(o=>({...o,pct:o.cam?o.r/o.cam:0}));
+  const {k,d}=S.sort; rows.sort((a,b)=>k==='g'?d*a.g.localeCompare(b.g,'ko'):d*(a[k]-b[k]));
+  $('#tbl tbody').innerHTML=rows.map(o=>`<tr class="r ${o.g===S.emd?'sel':''}" tabindex="0" data-g="${esc(o.g)}"><td>${esc(o.g)}</td><td>${fmt(o.pts)}</td><td>${fmt(o.cam)}</td><td>${Math.round(o.pct*100)}%<span class="bar" style="width:${Math.round(o.pct*40)}px"></span></td></tr>`).join('');
+  $('#tbl tbody').querySelectorAll('tr').forEach(tr=>{ const go=()=>{ S.emd=S.emd===tr.dataset.g?'':tr.dataset.g; $('#selEmd').value=S.emd; refresh(true); }; tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter') go(); }; });
+}
+let tilesOk=false,tiles=null;
+const isDark=()=>getComputedStyle(document.documentElement).colorScheme.includes('dark');
+function setTiles(){
+  document.documentElement.classList.toggle('tiles-dark',isDark());
+  if(tiles) return;
+  tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});
+  tiles.once('tileload',()=>{ tilesOk=true; document.documentElement.classList.add('tiles-on'); styleEmd(); }); tiles.addTo(map);
+}
+function styleEmd(){ emdLayer.setStyle(f=>({color:css('--land-stroke'),weight:f.properties.n===S.emd?2.6:1,fillColor:css('--land'),fillOpacity:tilesOk?(f.properties.n===S.emd?.05:.18):1,opacity:.9})); }
+function refresh(fit){
+  drawLayer(); drawLegend(); drawStats(); drawHist(); drawTable(); styleEmd();
+  if(fit){ const F=filtered(false); if(S.emd){ const f=EMD.features.find(x=>x.properties.n===S.emd); if(f) map.fitBounds(L.geoJSON(f).getBounds(),{padding:[20,20]}); }
+    else if(F.length) map.fitBounds(emdLayer.getBounds(),{padding:[10,10]}); }
+}
+function setSeg(id,key){ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ S[key]=b.dataset.v; $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); refresh(); }); }
+
+Promise.all([fetch('points.json').then(r=>r.json()),fetch('gumi_emd.json').then(r=>r.json())]).then(([pts,emd])=>{
+  P=pts; EMD=emd;
+  map=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:true,minZoom:9,maxZoom:18});
+  map.attributionControl.setPrefix(false);
+  setTiles();
+  emdLayer=L.geoJSON(EMD,{interactive:false}).addTo(map);
+  const labels=EMD.features.map(f=>{ const b=L.geoJSON(f).getBounds(); return {b,t:L.tooltip({permanent:true,direction:'center',className:'emd-label'}).setLatLng(b.getCenter()).setContent(f.properties.n).addTo(map)}; });
+  const fitLabels=()=>labels.forEach(({b,t})=>{ const a=map.latLngToContainerPoint(b.getNorthWest()),c=map.latLngToContainerPoint(b.getSouthEast()); const el=t.getElement(); if(el) el.style.visibility=(Math.abs(c.x-a.x)>70&&Math.abs(c.y-a.y)>40)?'visible':'hidden'; });
+  map.on('zoomend',fitLabels); map.whenReady(()=>setTimeout(fitLabels,0));
+  map.fitBounds(emdLayer.getBounds(),{padding:[10,10]});
+  let fitted=$('#map').clientHeight>50;
+  new ResizeObserver(()=>{ map.invalidateSize(); if(!fitted&&$('#map').clientHeight>50){ fitted=true; map.fitBounds(emdLayer.getBounds(),{padding:[10,10]}); } }).observe($('#map'));
+  legend=L.control({position:'bottomright'}); legend.onAdd=()=>L.DomUtil.create('div','legend'); legend.addTo(map);
+  for(let y=2024;y<=2032;y++) $('#selBase').add(new Option(y+'년',y,y===2026,y===2026));
+  for(let l=5;l<=10;l++) $('#selLife').add(new Option(l+'년',l,l===7,l===7));
+  [...new Set(P.map(p=>p.g))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(g=>$('#selEmd').add(new Option(g,g)));
+  $('#selBase').onchange=e=>{S.base=+e.target.value;refresh();};
+  $('#selLife').onchange=e=>{S.life=+e.target.value;refresh();};
+  $('#selEmd').onchange=e=>{S.emd=e.target.value;refresh(true);};
+  let t; $('#q').oninput=e=>{ clearTimeout(t); t=setTimeout(()=>{S.q=e.target.value;refresh();},200); };
+  $('#chkApprox').onchange=e=>{S.approx=e.target.checked;refresh();};
+  $('#btnReset').onclick=()=>{ Object.assign(S,{emd:'',q:'',approx:true,cats:new Set(CAT_ORDER)}); $('#selEmd').value=''; $('#q').value=''; $('#chkApprox').checked=true; refresh(true); };
+  $('#tbl thead').querySelectorAll('th').forEach(th=>th.onclick=()=>{ const k=th.dataset.k; S.sort={k,d:S.sort.k===k?-S.sort.d:(k==='g'?1:-1)}; drawTable(); });
+  setSeg('#segMode','mode'); setSeg('#segColor','color');
+  const nA=P.filter(p=>p.acc==='근사').length; $('#nApprox').textContent=nA; $('#nApx2').textContent=nA;
+  $('#nExact').textContent=P.filter(p=>p.acc==='정확').length; $('#nBnd').textContent=P.filter(p=>p.acc==='경계').length;
+  $('#sub').textContent=`공공데이터포털 「구미시 생활 방범 CCTV」 API · 조회일 2026-11-26 · 전체 ${fmt(P.length)}개 지점, 카메라 ${fmt(P.reduce((s,p)=>s+p.cam,0))}대`;
+  refresh();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTiles();refresh();});
+  new MutationObserver(()=>{setTiles();refresh();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}).catch(err=>{ $('#map').innerHTML='<p style="padding:20px">지도 데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>'; console.error(err); });
+})();
+</script>
+
+</body>
+</html>
