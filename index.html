@@ -149,6 +149,10 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
       <p class="sec-t" style="margin:0">필터</p>
       <select id="selEmd" aria-label="읍면동 선택"><option value="">읍면동 전체</option></select>
       <input type="search" id="q" placeholder="관리번호·주소·상세위치 검색 (예: 14-1-01, 송정동)" aria-label="검색">
+      <div class="cats">
+        <label class="cat" for="src_api" style="grid-template-columns:18px 12px 1fr auto"><input type="checkbox" id="src_api" checked><span class="dot" style="background:var(--muted);border:1.5px solid var(--panel)"></span><span>~2020 설치 · 생활방범 API (주소 단위)</span><span class="n" id="srcApiN"></span></label>
+        <label class="cat" for="src_grid" style="grid-template-columns:18px 12px 1fr auto"><input type="checkbox" id="src_grid" checked><span class="dot" style="background:var(--muted);border:1.5px solid var(--fg)"></span><span>2021~2024 신규 설치 · 격자 데이터 (100m 단위)</span><span class="n" id="srcGridN"></span></label>
+      </div>
       <div class="cats" id="cats"></div>
       <label class="cat" for="chkApprox" style="grid-template-columns:18px 1fr"><input type="checkbox" id="chkApprox" checked><span>근사 위치 지점 포함 (<span id="nApprox"></span>곳)</span></label>
       <button type="button" class="btn" id="btnReset">필터 초기화</button>
@@ -172,10 +176,11 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
     <ul class="notes" id="notes">
       <li>설치연도 = 관리번호 앞 두 자리(예: 14-1-01-1 → 2014년). 한 지점의 카메라는 모두 같은 연도로 봅니다.</li>
       <li>내구연한 도달 = 기준연도 − 설치연도 ≥ 내구연한. 묶음 색은 묶음 안 카메라 중 도달 비율입니다.</li>
-      <li>이 데이터의 가장 최근 설치연도는 2020년입니다. 2021년 이후 설치분은 API에 반영되어 있지 않습니다.</li>
+      <li>생활방범 API는 2020년 설치분까지만 있어서, 2021~2024년 신규 설치는 구미시 「영상감시장치(CCTV) 기반 AI 친화 100m 격자 데이터」(2026-09-23 수정)의 연도별 신규 설치 대수로 채웠습니다. 이 데이터는 개별 주소 없이 100m 격자 중심에 표시되며, 테두리가 진한 점입니다.</li>
+      <li>2025년 이후 설치분은 공개 데이터가 없어 빠져 있습니다(예산서상 매년 약 14억 원 규모의 CCTV 설치 예산 편성).</li>
       <li>좌표는 신주소(없으면 구주소)를 ArcGIS 지오코더로 변환했습니다. 정확 <span id="nExact"></span>곳, 동·도로 단위 근사 <span id="nApx2"></span>곳, 주소상 읍면동과 좌표 행정동이 다른 곳 <span id="nBnd"></span>곳. 주소가 비어 있는 1건은 제외했습니다.</li>
       <li>배경 경계: 행정동 경계 2026-10-01 기준 (<a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a>, 통계청 기반).</li>
-      <li>출처: <a href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a> 경상북도 구미시_생활방범CCTV (getLvlhCrmprvCctv), 전체 939건.</li>
+      <li>출처: <a href="https://www.data.go.kr/data/15097094/openapi.do" target="_blank" rel="noopener">경상북도 구미시_생활 방범 cctv</a> (전체 939건), <a href="https://www.data.go.kr/data/15165614/fileData.do" target="_blank" rel="noopener">경상북도 구미시_영상감시장치(CCTV) 기반 AI 친화 100m 격자 데이터</a> (공공데이터포털).</li>
     </ul>
   </aside>
   <div id="map" aria-label="구미시 CCTV 지도"></div>
@@ -189,7 +194,8 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
 const $=s=>document.querySelector(s);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt=n=>n.toLocaleString('ko-KR');
-const S={base:2026,life:7,mode:'cluster',color:'life',emd:'',q:'',cats:new Set(['over','now','next','ok','unk']),approx:true,sort:{k:'pct',d:-1}};
+const S={base:2026,life:7,mode:'cluster',color:'life',emd:'',q:'',cats:new Set(['over','now','next','ok','unk']),src:new Set(['api','grid']),approx:true,sort:{k:'pct',d:-1}};
+const npts=A=>A.reduce((s,p)=>s+(p.pts||1),0);
 let P=[],EMD=null,map,layer=null,emdLayer,legend;
 
 const CAT_ORDER=['over','now','next','ok','unk'];
@@ -199,7 +205,7 @@ function catLabel(c){ const B=S.base,L=S.life;
 function catColor(c){ return css('--c-'+c); }
 const reached=c=>c==='over'||c==='now';
 // year ramp 2006→2020
-const Y0=2006,Y1=2020;
+const Y0=2006,Y1=2024;
 function yearColor(y){ if(!y) return css('--c-unk'); const t=Math.min(1,Math.max(0,(y-Y0)/(Y1-Y0)));
   const a=[94,60,153],b=[38,139,210],c=[115,200,120]; const m=(u,v,k)=>Math.round(u+(v-u)*k);
   const [x,y2,k]=t<.5?[a,b,t*2]:[b,c,(t-.5)*2]; return `rgb(${m(x[0],y2[0],k)},${m(x[1],y2[1],k)},${m(x[2],y2[2],k)})`; }
@@ -208,11 +214,19 @@ function shareColor(r){ return r>=.8?css('--c-over'):r>=.5?css('--c-now'):r>=.2?
 
 function filtered(ignoreCats){
   const q=S.q.trim().toLowerCase();
-  return P.filter(p=>(!S.emd||p.g===S.emd)&&(S.approx||p.acc!=='근사')&&(ignoreCats||S.cats.has(cat(p)))&&
+  return P.filter(p=>S.src.has(p.src)&&(!S.emd||p.g===S.emd)&&(S.approx||p.acc!=='근사')&&(ignoreCats||S.cats.has(cat(p)))&&
     (!q||[p.no,p.old,p.new,p.loc,p.g,p.emd].some(v=>v&&String(v).toLowerCase().includes(q))));
 }
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function popup(p){ const c=cat(p),age=p.yr?S.base-p.yr:null;
+  if(p.src==='grid') return `<div class="pop"><span class="pill" style="background:${catColor(c)}">${esc(catLabel(c))}</span>
+  <h3>${p.yr}년 신규 설치 · 100m 격자</h3><dl>
+  <dt>격자</dt><dd>${esc(p.no)}</dd>
+  <dt>신규 지점</dt><dd>${p.pts}곳</dd>
+  <dt>신규 카메라</dt><dd>${p.cam}대</dd>
+  <dt>경과</dt><dd>${age}년</dd>
+  <dt>읍면동</dt><dd>${esc(p.g)}</dd>
+  <dt>위치</dt><dd>격자 중심점 (개별 주소 미공개)</dd></dl></div>`;
   return `<div class="pop"><span class="pill" style="background:${catColor(c)}">${esc(catLabel(c))}</span>
   <h3>${esc(p.loc||p.new||p.old||'위치 정보 없음')}</h3><dl>
   <dt>관리번호</dt><dd>${esc(p.no)}</dd>
@@ -229,7 +243,7 @@ function drawLayer(){
   if(S.mode==='heat'){
     layer=L.heatLayer(F.map(p=>[p.lat,p.lng,p.cam]),{radius:22,blur:18,maxZoom:15,max:6}).addTo(map);
   } else {
-    const ms=F.map(p=>{ const m=L.circleMarker([p.lat,p.lng],{radius:Math.min(4+p.cam*1.3,13),color:css('--panel'),weight:1,fillColor:pColor(p),fillOpacity:p.acc==='근사'?.55:.9,dashArray:p.acc==='근사'?'2 2':null});
+    const ms=F.map(p=>{ const m=L.circleMarker([p.lat,p.lng],{radius:Math.min(4+p.cam*1.3,13),color:p.src==='grid'?css('--fg'):css('--panel'),weight:p.src==='grid'?1.6:1,fillColor:pColor(p),fillOpacity:p.acc==='근사'?.55:.9,dashArray:p.acc==='근사'?'2 2':null});
       m.options.cam=p.cam; m.options.reached=reached(cat(p)); m.bindPopup(()=>popup(p)); return m; });
     if(S.mode==='cluster'){
       layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,spiderfyOnMaxZoom:true,disableClusteringAtZoom:16,
@@ -248,17 +262,17 @@ function drawLegend(){
     el.innerHTML=`<b>내구연한 ${S.life}년 · ${S.base}년 기준</b>`+CAT_ORDER.map(c=>`<div><i style="background:${catColor(c)}"></i>${esc(catLabel(c))}</div>`).join('')+
       (S.mode==='cluster'?`<div style="color:var(--muted);margin-top:4px">묶음 색 = 도달(경과+도달) 카메라 비율<br>숫자 = 카메라 수</div>`:'');
   } else {
-    el.innerHTML=`<b>설치연도</b><div class="ramp" style="background:linear-gradient(90deg,${[2006,2010,2013,2017,2020].map(yearColor).join(',')})"></div><div class="rl"><span>2006</span><span>2013</span><span>2020</span></div><div><i style="background:${css('--c-unk')}"></i>연도 미상</div>`;
+    el.innerHTML=`<b>설치연도</b><div class="ramp" style="background:linear-gradient(90deg,${[2006,2010,2015,2020,2024].map(yearColor).join(',')})"></div><div class="rl"><span>2006</span><span>2015</span><span>2024</span></div><div><i style="background:${css('--c-unk')}"></i>연도 미상</div>`;
   }
 }
 function drawStats(){
   const F=filtered(false); const cam=F.reduce((s,p)=>s+p.cam,0), r=F.reduce((s,p)=>s+(reached(cat(p))?p.cam:0),0);
-  $('#tPts').textContent=fmt(F.length); $('#tCam').textContent=fmt(cam);
+  $('#tPts').textContent=fmt(npts(F)); $('#tCam').textContent=fmt(cam);
   $('#tOver').textContent=cam?`${fmt(r)} (${Math.round(r/cam*100)}%)`:'0';
   $('#tOverL').textContent=`${S.life}년 이상 경과 카메라`;
   // category counts (ignoring the category filter itself)
   const G=filtered(true); const cnt={},cc={}; CAT_ORDER.forEach(c=>{cnt[c]=0;cc[c]=0;});
-  G.forEach(p=>{const c=cat(p);cnt[c]++;cc[c]+=p.cam;});
+  G.forEach(p=>{const c=cat(p);cnt[c]+=(p.pts||1);cc[c]+=p.cam;});
   $('#cats').innerHTML='<div class="hd"><span></span><span></span><span></span><span>지점</span><span>카메라</span></div>'+CAT_ORDER.map(c=>`<label class="cat" for="c_${c}"><input type="checkbox" id="c_${c}" data-c="${c}" ${S.cats.has(c)?'checked':''}><span class="dot" style="background:${catColor(c)}"></span><span>${esc(catLabel(c))}</span><span class="n">${fmt(cnt[c])}</span><span class="n2">${fmt(cc[c])}</span></label>`).join('');
   $('#cats').querySelectorAll('input').forEach(i=>i.onchange=()=>{ i.checked?S.cats.add(i.dataset.c):S.cats.delete(i.dataset.c); refresh(); });
 }
@@ -277,8 +291,8 @@ function drawHist(){
 }
 function drawTable(){
   const q=S.q.trim().toLowerCase();
-  const base=P.filter(p=>(S.approx||p.acc!=='근사')&&S.cats.has(cat(p))&&(!q||[p.no,p.old,p.new,p.loc,p.g,p.emd].some(v=>v&&String(v).toLowerCase().includes(q))));
-  const by={}; base.forEach(p=>{ const o=by[p.g]||(by[p.g]={g:p.g,pts:0,cam:0,r:0}); o.pts++; o.cam+=p.cam; if(reached(cat(p))) o.r+=p.cam; });
+  const base=P.filter(p=>S.src.has(p.src)&&(S.approx||p.acc!=='근사')&&S.cats.has(cat(p))&&(!q||[p.no,p.old,p.new,p.loc,p.g,p.emd].some(v=>v&&String(v).toLowerCase().includes(q))));
+  const by={}; base.forEach(p=>{ const o=by[p.g]||(by[p.g]={g:p.g,pts:0,cam:0,r:0}); o.pts+=(p.pts||1); o.cam+=p.cam; if(reached(cat(p))) o.r+=p.cam; });
   const rows=Object.values(by).map(o=>({...o,pct:o.cam?o.r/o.cam:0}));
   const {k,d}=S.sort; rows.sort((a,b)=>k==='g'?d*a.g.localeCompare(b.g,'ko'):d*(a[k]-b[k]));
   $('#tbl tbody').innerHTML=rows.map(o=>`<tr class="r ${o.g===S.emd?'sel':''}" tabindex="0" data-g="${esc(o.g)}"><td>${esc(o.g)}</td><td>${fmt(o.pts)}</td><td>${fmt(o.cam)}</td><td>${Math.round(o.pct*100)}%<span class="bar" style="width:${Math.round(o.pct*40)}px"></span></td></tr>`).join('');
@@ -300,8 +314,11 @@ function refresh(fit){
 }
 function setSeg(id,key){ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ S[key]=b.dataset.v; $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); refresh(); }); }
 
-Promise.all([fetch('points.json').then(r=>r.json()),fetch('gumi_emd.json').then(r=>r.json())]).then(([pts,emd])=>{
-  P=pts; EMD=emd;
+Promise.all([fetch('points.json').then(r=>r.json()),fetch('gumi_emd.json').then(r=>r.json()),fetch('grid_new.json').then(r=>r.json())]).then(([pts,emd,grid])=>{
+  P=pts.map(p=>({...p,src:'api',pts:1})).concat(grid); EMD=emd;
+  const apiN=pts.length, apiC=pts.reduce((s,p)=>s+p.cam,0), gC=grid.reduce((s,p)=>s+p.cam,0), gN=npts(grid);
+  $('#srcApiN').textContent=`${fmt(apiN)}곳 · ${fmt(apiC)}대`; $('#srcGridN').textContent=`${fmt(gN)}곳 · ${fmt(gC)}대`;
+  ['api','grid'].forEach(k=>{ const el=$('#src_'+k); el.onchange=()=>{ el.checked?S.src.add(k):S.src.delete(k); refresh(); }; });
   map=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:true,minZoom:9,maxZoom:18});
   map.attributionControl.setPrefix(false);
   setTiles();
@@ -324,9 +341,10 @@ Promise.all([fetch('points.json').then(r=>r.json()),fetch('gumi_emd.json').then(
   $('#btnReset').onclick=()=>{ Object.assign(S,{emd:'',q:'',approx:true,cats:new Set(CAT_ORDER)}); $('#selEmd').value=''; $('#q').value=''; $('#chkApprox').checked=true; refresh(true); };
   $('#tbl thead').querySelectorAll('th').forEach(th=>th.onclick=()=>{ const k=th.dataset.k; S.sort={k,d:S.sort.k===k?-S.sort.d:(k==='g'?1:-1)}; drawTable(); });
   setSeg('#segMode','mode'); setSeg('#segColor','color');
+  $('#btnReset').addEventListener('click',()=>{ S.src=new Set(['api','grid']); $('#src_api').checked=true; $('#src_grid').checked=true; refresh(true); });
   const nA=P.filter(p=>p.acc==='근사').length; $('#nApprox').textContent=nA; $('#nApx2').textContent=nA;
   $('#nExact').textContent=P.filter(p=>p.acc==='정확').length; $('#nBnd').textContent=P.filter(p=>p.acc==='경계').length;
-  $('#sub').textContent=`공공데이터포털 「구미시 생활 방범 CCTV」 API · 조회일 2026-11-26 · 전체 ${fmt(P.length)}개 지점, 카메라 ${fmt(P.reduce((s,p)=>s+p.cam,0))}대`;
+  $('#sub').textContent=`2020년까지 생활방범 CCTV(API) + 2021~2024년 신규 설치(격자 데이터) · 조회일 2026-11-26 · 합계 ${fmt(npts(P))}개 지점, 카메라 ${fmt(P.reduce((s,p)=>s+p.cam,0))}대`;
   refresh();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTiles();refresh();});
   new MutationObserver(()=>{setTiles();refresh();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
