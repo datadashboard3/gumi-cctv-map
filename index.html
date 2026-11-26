@@ -148,7 +148,7 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
     <div style="display:flex;flex-direction:column;gap:8px">
       <p class="sec-t" style="margin:0">필터</p>
       <select id="selEmd" aria-label="읍면동 선택"><option value="">읍면동 전체</option></select>
-      <input type="search" id="q" placeholder="주소·관리번호 검색 (예: 송정동, 14-1-01)" aria-label="검색">
+      <input type="search" id="q" placeholder="관리번호·주소·위치 검색 (예: 25-, 송정동)" aria-label="검색">
       <p class="sec-t" style="margin:4px 0 0">설치목적</p>
       <div class="cats" id="purs"></div>
       <p class="sec-t" style="margin:4px 0 0">내구연한 구분</p>
@@ -172,12 +172,11 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
     </div>
 
     <ul class="notes" id="notes">
-      <li>위치·대수: 전국CCTV표준데이터 구미시분(구미시청 2025-03-20 기준, 교통단속 2026-05-18 기준) 원본 2,133곳 · 4,244대 중 관리번호만 다르고 주소·좌표·설치목적·대수가 모두 같은 중복 의심 67곳(67대)을 제거해 2,066곳 · 4,177대를 표시합니다. 좌표는 표준데이터 원본 값입니다.</li>
-      <li>표준데이터는 설치연월이 비어 있어 연도를 추정했습니다. ① 생활방범 API와 주소 일치·좌표 40m 이내면 API 관리번호 앞 두 자리(예: 14-1-01 → 2014년), ② 아니면 같은 100m 격자의 2021~2024년 신규 설치 연도(격자에 한 연도만 있을 때).</li>
-      <li>"2020년 이전(연도 미상)" = 격자 데이터상 2020년에 이미 CCTV가 있던 격자지만 정확한 연도를 알 수 없는 곳. "연도 미상"에는 교통단속·차량방범 등 근거 자료가 없는 곳이 포함됩니다.</li>
-      <li>내구연한 도달 = 기준연도 − 설치연도 ≥ 내구연한. 묶음 색은 묶음 안 카메라 중 도달 비율입니다(2020년 이전·연도 미상 제외).</li>
+      <li>데이터: <a href="https://www.gumi.go.kr/map/main.do?searchCateFIdx=79" target="_blank" rel="noopener">구미시청 종합지도서비스 「다목적CCTV」</a> 전체 2,112곳 · 카메라 4,321대 (2026-11-26 수집). 위치·카메라 수량은 이 데이터의 값 그대로입니다.</li>
+      <li>설치연도 = 관리번호 앞 두 자리 (예: 14-1-10-1 → 2014년, 25-… → 2025년). 추정값은 쓰지 않았습니다.</li>
+      <li>관리번호가 시설명으로 되어 있는 219곳(시설관리·차량방범·전통시장 등, 카메라 365대)은 설치연도를 알 수 없어 "관리번호에 연도 없음"으로 따로 표시합니다.</li>
+      <li>내구연한 도달 = 기준연도 − 설치연도 ≥ 내구연한. 묶음 색은 묶음 안 카메라 중 도달 비율입니다.</li>
       <li>배경 경계: 행정동 경계 2026-10-01 기준 (<a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a>).</li>
-      <li>출처: <a href="https://www.data.go.kr/data/15013094/standard.do" target="_blank" rel="noopener">전국CCTV표준데이터</a>, <a href="https://www.data.go.kr/data/15097094/openapi.do" target="_blank" rel="noopener">구미시_생활 방범 cctv</a>, <a href="https://www.data.go.kr/data/15165614/fileData.do" target="_blank" rel="noopener">구미시_CCTV 기반 100m 격자 데이터</a> (공공데이터포털, 2026-11-26 조회).</li>
     </ul>
   </aside>
   <div id="map" aria-label="구미시 CCTV 지도"></div>
@@ -191,18 +190,18 @@ select,input[type=search]{font:inherit;font-size:13px;padding:7px 8px;border:1px
 const $=s=>document.querySelector(s);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt=n=>n.toLocaleString('ko-KR');
-const S={base:2026,life:7,mode:'cluster',color:'life',emd:'',q:'',cats:new Set(['over','now','next','ok','pre','unk']),pur:null,approx:true,sort:{k:'pct',d:-1}};
+const S={base:2026,life:7,mode:'cluster',color:'life',emd:'',q:'',cats:new Set(['over','now','next','ok','unk']),pur:null,approx:true,sort:{k:'pct',d:-1}};
 const npts=A=>A.reduce((s,p)=>s+(p.pts||1),0);
 let P=[],EMD=null,map,layer=null,emdLayer,legend;
 
-const CAT_ORDER=['over','now','next','ok','pre','unk'];
-function cat(p){ if(!p.yr) return p.pre?'pre':'unk'; const a=S.base-p.yr; if(a>S.life) return 'over'; if(a===S.life) return 'now'; if(a===S.life-1) return 'next'; return 'ok'; }
+const CAT_ORDER=['over','now','next','ok','unk'];
+function cat(p){ if(!p.yr) return 'unk'; const a=S.base-p.yr; if(a>S.life) return 'over'; if(a===S.life) return 'now'; if(a===S.life-1) return 'next'; return 'ok'; }
 function catLabel(c){ const B=S.base,L=S.life;
-  return {over:`${L+1}년 이상 경과 (${B-L-1}년 이전 설치)`, now:`${L}년 도달 (${B-L}년 설치)`, next:`${B+1}년 도래 예정 (${B-L+1}년 설치)`, ok:`내구연한 이내 (${B-L+2}년 이후 설치)`, pre:'2020년 이전 설치 (연도 미상)', unk:'연도 미상'}[c]; }
+  return {over:`${L+1}년 이상 경과 (${B-L-1}년 이전 설치)`, now:`${L}년 도달 (${B-L}년 설치)`, next:`${B+1}년 도래 예정 (${B-L+1}년 설치)`, ok:`내구연한 이내 (${B-L+2}년 이후 설치)`, pre:'2020년 이전 설치 (연도 미상)', unk:'관리번호에 연도 없음'}[c]; }
 function catColor(c){ return css('--c-'+c); }
 const reached=c=>c==='over'||c==='now';
 // year ramp 2006→2020
-const Y0=2006,Y1=2024;
+const Y0=2006,Y1=2025;
 function yearColor(y){ if(!y) return css('--c-unk'); const t=Math.min(1,Math.max(0,(y-Y0)/(Y1-Y0)));
   const a=[94,60,153],b=[38,139,210],c=[115,200,120]; const m=(u,v,k)=>Math.round(u+(v-u)*k);
   const [x,y2,k]=t<.5?[a,b,t*2]:[b,c,(t-.5)*2]; return `rgb(${m(x[0],y2[0],k)},${m(x[1],y2[1],k)},${m(x[2],y2[2],k)})`; }
@@ -217,15 +216,13 @@ function filtered(ignoreCats){
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function popup(p){ const c=cat(p),age=p.yr?S.base-p.yr:null;
   return `<div class="pop"><span class="pill" style="background:${catColor(c)}">${esc(catLabel(c))}</span>
-  <h3>${esc(p.new||p.old||'주소 없음')}</h3><dl>
-  <dt>설치목적</dt><dd>${esc(p.pur)} · ${p.cam}대</dd>
-  <dt>추정 연도</dt><dd>${p.yr?p.yr+'년 (경과 '+age+'년)':'미상'}</dd>
-  <dt>근거</dt><dd>${esc(p.basis)}</dd>
-  ${p.api?`<dt>API 관리번호</dt><dd>${esc(p.api)}</dd>`:''}
-  <dt>지번</dt><dd>${esc(p.old||'–')}</dd>
-  <dt>행정동</dt><dd>${esc(p.g)}</dd>
-  <dt>관리기관</dt><dd>${esc(p.org)} (기준 ${esc(p.d)})</dd>
-  <dt>관리번호</dt><dd>${esc(p.no)}</dd></dl></div>`; }
+  <h3>${esc(p.old||p.new||p.no)}</h3><dl>
+  <dt>관리번호</dt><dd>${esc(p.no)}</dd>
+  <dt>설치연도</dt><dd>${p.yr?p.yr+'년 (경과 '+age+'년)':'관리번호에 연도 없음'}</dd>
+  <dt>카메라</dt><dd>${p.cam}대</dd>
+  <dt>구분</dt><dd>${esc(p.pur)}</dd>
+  <dt>주소</dt><dd>${esc(p.new||'–')}</dd>
+  <dt>읍면동</dt><dd>${esc(p.g)}</dd></dl></div>`; }
 
 function drawLayer(){
   if(layer){ map.removeLayer(layer); layer=null; }
@@ -233,7 +230,7 @@ function drawLayer(){
   if(S.mode==='heat'){
     layer=L.heatLayer(F.map(p=>[p.lat,p.lng,p.cam]),{radius:22,blur:18,maxZoom:15,max:6}).addTo(map);
   } else {
-    const ms=F.map(p=>{ const m=L.circleMarker([p.lat,p.lng],{radius:Math.min(4+p.cam*1.3,13),color:css('--panel'),weight:1,fillColor:pColor(p),fillOpacity:p.ys==='api'?.92:.75});
+    const ms=F.map(p=>{ const m=L.circleMarker([p.lat,p.lng],{radius:Math.min(4+p.cam*1.3,13),color:css('--panel'),weight:1,fillColor:pColor(p),fillOpacity:.88});
       m.options.cam=p.cam; m.options.reached=reached(cat(p)); m.bindPopup(()=>popup(p)); return m; });
     if(S.mode==='cluster'){
       layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,spiderfyOnMaxZoom:true,disableClusteringAtZoom:16,
@@ -252,7 +249,7 @@ function drawLegend(){
     el.innerHTML=`<b>내구연한 ${S.life}년 · ${S.base}년 기준</b>`+CAT_ORDER.map(c=>`<div><i style="background:${catColor(c)}"></i>${esc(catLabel(c))}</div>`).join('')+
       (S.mode==='cluster'?`<div style="color:var(--muted);margin-top:4px">묶음 색 = 도달(경과+도달) 카메라 비율<br>숫자 = 카메라 수</div>`:'');
   } else {
-    el.innerHTML=`<b>설치연도</b><div class="ramp" style="background:linear-gradient(90deg,${[2006,2010,2015,2020,2024].map(yearColor).join(',')})"></div><div class="rl"><span>2006</span><span>2015</span><span>2024</span></div><div><i style="background:${css('--c-unk')}"></i>연도 미상</div>`;
+    el.innerHTML=`<b>설치연도</b><div class="ramp" style="background:linear-gradient(90deg,${[2006,2010,2015,2020,2025].map(yearColor).join(',')})"></div><div class="rl"><span>2006</span><span>2015</span><span>2025</span></div><div><i style="background:${css('--c-unk')}"></i>관리번호에 연도 없음</div>`;
   }
 }
 function drawStats(){
@@ -304,7 +301,7 @@ function refresh(fit){
 }
 function setSeg(id,key){ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ S[key]=b.dataset.v; $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); refresh(); }); }
 
-Promise.all([fetch('std_points.json').then(r=>r.json()),fetch('gumi_emd.json').then(r=>r.json())]).then(([pts,emd])=>{
+Promise.all([fetch('gumi_city_cctv.json').then(r=>r.json()),fetch('gumi_emd.json').then(r=>r.json())]).then(([pts,emd])=>{
   P=pts; EMD=emd;
   const PURS=[...new Set(P.map(p=>p.pur))].sort((a,b)=>P.filter(p=>p.pur===b).length-P.filter(p=>p.pur===a).length);
   S.pur=new Set(PURS);
@@ -331,7 +328,7 @@ Promise.all([fetch('std_points.json').then(r=>r.json()),fetch('gumi_emd.json').t
   $('#btnReset').onclick=()=>{ Object.assign(S,{emd:'',q:'',cats:new Set(CAT_ORDER),pur:new Set(PURS)}); $('#selEmd').value=''; $('#q').value=''; $('#purs').querySelectorAll('input').forEach(i=>i.checked=true); refresh(true); };
   $('#tbl thead').querySelectorAll('th').forEach(th=>th.onclick=()=>{ const k=th.dataset.k; S.sort={k,d:S.sort.k===k?-S.sort.d:(k==='g'?1:-1)}; drawTable(); });
   setSeg('#segMode','mode'); setSeg('#segColor','color');
-  $('#sub').textContent=`전국CCTV표준데이터 구미시분 + 설치연도 추정(생활방범 API·100m 격자) · 조회일 2026-11-26 · ${fmt(P.length)}개 지점, 카메라 ${fmt(P.reduce((s,p)=>s+p.cam,0))}대`;
+  $('#sub').textContent=`구미시청 종합지도서비스 다목적CCTV · 수집일 2026-11-26 · ${fmt(P.length)}개 지점, 카메라 ${fmt(P.reduce((s,p)=>s+p.cam,0))}대`;
   refresh();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTiles();refresh();});
   new MutationObserver(()=>{setTiles();refresh();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
